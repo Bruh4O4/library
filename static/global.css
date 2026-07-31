@@ -1,0 +1,16 @@
+body{
+    font-size: 24px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+#root {
+    width: 70%;
+}
+
+@media (max-width: 1000px) {
+    #root {
+        width: 100%;
+    }
+}
