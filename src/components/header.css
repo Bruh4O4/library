@@ -1,5 +1,5 @@
 .header {
-    padding: 10px 20px 20px;
+    padding: 10px 30px 20px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -8,11 +8,12 @@
 }
 h1 {
     font-size: 32px;
+    margin-right: 35px;
 }
 .div {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 35px;
 }
 a {
     color: black;
