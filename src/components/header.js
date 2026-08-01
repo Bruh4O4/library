@@ -16,8 +16,7 @@ export class Header extends DivComponent {
             </div>
             <div class="div">
                 <a class="search" href="#">Поиск</a>
-                <a class="favourites" href="#favourites">Избранное
-                <div>${this.appState.favourites.length}</div></a>
+                <a class="favourites" href="#favourites">Избранное<div>${this.appState.favourites.length}</div></a>
             </div>
         `;
 
