@@ -2,11 +2,12 @@ import { AbstractView } from "../common/view.js";
 import onChange from 'on-change';
 import { Header } from "../components/header.js";
 import { Search } from "../components/search/search.js";
+import { LaodList } from "../components/loadList/loadList.js";
 
 export class MainView extends AbstractView {
     state = {
         list: [],
-        laoding: false,
+        loading: false,
         searchQuery: undefined,
         offset: 0
     };
@@ -27,20 +28,21 @@ export class MainView extends AbstractView {
 
     async stateHook(path) {
         if(path === 'searchQuery') {
-            this.state.laoding = true;
-
+            this.state.loading = true;
             try {
-                const data = await this.laodList(this.state.searchQuery, this.state.offset);
+                const data = await this.loadingList(this.state.searchQuery, this.state.offset);
                 this.state.list = data.docs;
+                this.state.loading = false;
             } catch (error) {
                 console.error("Ошибка при получении книг:", error);
-            } finally {
-                this.state.loading = false;
             }
+        }
+        if(path === 'list' || path === 'loading') {
+            this.render();
         }
     }
 
-    async laodList(q, offset) {
+    async loadingList(q, offset) {
         const res = await fetch(`https://openlibrary.org/search.json?q=${q}&offset=${offset}`);
         if (!res.ok) {
             throw new Error(`Ошибка сети: ${res.status}`);
@@ -49,8 +51,12 @@ export class MainView extends AbstractView {
     }
 
     render() {
+        const main = document.createElement('div');
+        main.classList.add('main');
+        main.append(new Search(this.state).render());
+        main.append(new LaodList(this.state, this.appState).render());
         this.app.innerHTML = '';
-        this.app.append(new Search(this.state).render());
+        this.app.append(main);
         this.renderHeader();
     }
 

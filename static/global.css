@@ -13,8 +13,13 @@ body{
     width: 70%;
 }
 
+.main {
+    margin: 30px;
+}
+
 div, button {
     font-size: 24px;
+    font-family: monospace;
 }
 
 @media (max-width: 1200px) {
@@ -24,10 +29,13 @@ div, button {
 }
 
 @media (max-width: 500px) {
-    body, button {
-        font-size: 18px;
+    div, button {
+        font-size: 14px;
     }
     h1 {
         font-size: 24px;
+    }
+    h2 {
+        font-size: 18px;
     }
 }
