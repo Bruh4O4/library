@@ -1,5 +1,9 @@
+:root {
+    --grey: #cecece;
+    --lightGrey: #ececec;
+}
+
 body{
-    font-size: 24px;
     margin: 0;
     display: flex;
     justify-content: center;
@@ -9,6 +13,10 @@ body{
     width: 70%;
 }
 
+div, button {
+    font-size: 24px;
+}
+
 @media (max-width: 1200px) {
     #root {
         width: 100%;
@@ -16,7 +24,7 @@ body{
 }
 
 @media (max-width: 500px) {
-    body {
+    body, button {
         font-size: 18px;
     }
     h1 {

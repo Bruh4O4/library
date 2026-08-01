@@ -4,7 +4,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 0 10px 3px #cecece;
+    box-shadow: 0 0 10px 3px var(--grey);
 }
 h1 {
     font-size: 32px;

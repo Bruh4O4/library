@@ -1,0 +1,36 @@
+.search_input {
+    margin: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+}
+input {
+    background-color: var(--lightGrey);
+    height: 40px;
+    padding: 0 10px;
+    border: 3px solid var(--grey);
+    border-radius: 5px;
+    flex: 1;
+}
+input:hover {
+    background-color: white;
+}
+.search_but {
+    background-color: black;
+    color: white;
+    height: 40px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 5px;
+}
+.search_but:hover{
+    background-color: var(--grey);
+    color: black;
+}
+
+@media (max-width: 950px) {
+    .search_but {
+        display: none;
+    }
+}
