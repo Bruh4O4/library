@@ -1,4 +1,5 @@
 import { DivComponent } from "../../common/div-component";
+import { Book } from "../book/book";
 import './loadList.css';
 
 export class LaodList extends DivComponent {
@@ -14,15 +15,13 @@ export class LaodList extends DivComponent {
             this.el.innerHTML = '<div class="loading">Загрузка...</div>';
             return this.el
         }
-        this.el.innerHTML = `<h2>Найдено: ${this.state.list.length}</h2>`;
+        this.el.innerHTML = `<h2>Найдено: ${this.state.numFound}</h2>`;
+        const listOfBooks = document.createElement('div');
+        listOfBooks.classList.add('listOfBooks');
         for(const book of this.state.list) {
-            this.el.innerHTML += `
-                <div class="book" style="border:1px solid black">
-                    <p>name:${book.title}</p>
-                    <p>author:${book.author_name}</p>
-                </div>
-            `;
+            listOfBooks.append(new Book(book, this.appState).render());
         }
+        this.el.append(listOfBooks);
 
         return this.el
     }

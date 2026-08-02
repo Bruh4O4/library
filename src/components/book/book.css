@@ -1,0 +1,30 @@
+.book{
+    background-color: var(--grey);
+    padding: 10px 55px;
+    border-radius: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+.book>div>p {
+    flex: 1;
+}
+.fav {
+    background: none;
+    border: none;
+}
+.fav, .fav>img {
+    width: 60px;
+    height: 60px;
+}
+
+@media (max-width: 600px) {
+    .book {
+        padding: 20px;
+    }
+    .fav, .fav>img {
+        width: 45px;
+        height: 45px;
+    }
+}

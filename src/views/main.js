@@ -7,6 +7,7 @@ import { LaodList } from "../components/loadList/loadList.js";
 export class MainView extends AbstractView {
     state = {
         list: [],
+        numFound: 0,
         loading: false,
         searchQuery: undefined,
         offset: 0
@@ -32,6 +33,7 @@ export class MainView extends AbstractView {
             try {
                 const data = await this.loadingList(this.state.searchQuery, this.state.offset);
                 this.state.list = data.docs;
+                this.state.numFound = data.numFound;
                 this.state.loading = false;
             } catch (error) {
                 console.error("Ошибка при получении книг:", error);
