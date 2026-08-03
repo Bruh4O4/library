@@ -1,9 +1,11 @@
 import { MainView } from "./views/main.js";
 import '../static/global.css'
+import { FavouriteView } from "./views/favourites.js";
 
 class App {
     routes = [
-        {path: '', view: MainView}
+        {path: '', view: MainView},
+        {path: 'favourites', view: FavouriteView}
     ];
     appState = {
         favourites: []
