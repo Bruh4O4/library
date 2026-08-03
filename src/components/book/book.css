@@ -6,9 +6,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    gap: 30px;
 }
-.book>div>p {
+.book>div {
     flex: 1;
 }
 .fav_but {
@@ -16,12 +16,12 @@
     padding: 0;
     border: none;
 }
-.fav_but, .fav_but>img {
+.fav_but>img {
     width: 60px;
     height: 60px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .book {
         padding: 20px;
     }
