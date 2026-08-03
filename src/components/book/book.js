@@ -2,29 +2,41 @@ import { DivComponent } from "../../common/div-component";
 import './book.css';
 
 export class Book extends DivComponent {
-    constructor(state, appState) {
+    constructor(book, appState) {
         super();
-        this.state = state;
+        this.book = book;
         this.appState = appState;
+        this.isFavourite = this.appState.favourites.find(
+            b => b.key == this.book.key
+        );
+    }
+
+    #favourite() {
+        if(this.isFavourite) {
+            this.appState.favourites = this.appState.favourites.filter(
+                b => b.key !== this.book.key
+            );
+        } else {
+            this.appState.favourites.push(this.book);
+        }
     }
 
     render() {
+        this.el.innerHTML = '';
         this.el.classList.add('book');
-        const isFavourite = this.appState.favourites.find(
-            b => b.key == this.appState.key
-        );
         this.el.innerHTML += `
             <div>
-                <p>name: ${this.state.title}</p>
-                <p>author: ${this.state.author_name}</p>
+                <p>name: ${this.book.title}</p>
+                <p>author: ${this.book.author_name}</p>
             </div>
-            <button class="fav">
-                ${isFavourite 
+            <button class="fav_but">
+                ${this.isFavourite 
                     ? '<img src="../../static/fav.svg" />' 
                     : '<img src="../../static/notFav.svg" />'
                 }
             </button>
         `;
+        this.el.querySelector('.fav_but').addEventListener('click', () => this.#favourite());
 
         return this.el
     }

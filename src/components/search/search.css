@@ -16,7 +16,7 @@ input:hover {
     background-color: white;
 }
 .search_but {
-    background-color: black;
+    background-color: var(--black);
     color: white;
     height: 40px;
     padding: 0 15px;
