@@ -26,8 +26,8 @@ export class Book extends DivComponent {
         this.el.classList.add('book');
         this.el.innerHTML += `
             <div>
-                <p>name: ${this.book.title}</p>
-                <p>author: ${this.book.author_name}</p>
+                <p>Название: ${this.book.title}</p>
+                <p>Автор: ${this.book.author_name}</p>
             </div>
             <button class="fav_but">
                 ${this.isFavourite 
