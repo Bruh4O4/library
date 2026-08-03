@@ -1,8 +1,9 @@
 .listOfBooks {
+    max-height: 65vh;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    overflow-y: hidden;
+    overflow-y: auto;
 }
 
 .loading {
