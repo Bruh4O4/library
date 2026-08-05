@@ -1,5 +1,5 @@
 import { MainView } from "./views/main.js";
-import '../static/global.css'
+import './global.css'
 import { FavouriteView } from "./views/favourites.js";
 
 class App {

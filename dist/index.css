@@ -1,0 +1,158 @@
+.header {
+    padding: 10px 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 10px 3px var(--grey);
+}
+h1 {
+    font-size: 32px;
+    margin-right: 35px;
+}
+.div {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+a {
+    color: black;
+    text-decoration: none;
+}
+a>div {
+    margin-left: 10px;
+    display: inline-block;
+}
+.search_input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+}
+input {
+    background-color: var(--lightGrey);
+    height: 40px;
+    padding: 0 10px;
+    border: 3px solid var(--grey);
+    border-radius: 5px;
+    flex: 1;
+}
+input:hover {
+    background-color: white;
+}
+.search_but {
+    background-color: var(--black);
+    color: white;
+    height: 40px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 5px;
+}
+.search_but:hover{
+    background-color: var(--grey);
+    color: black;
+}
+
+@media (max-width: 950px) {
+    .search_but {
+        display: none;
+    }
+}
+.book{
+    background-color: var(--black);
+    color: white;
+    padding: 10px 55px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+}
+.book>div {
+    flex: 1;
+}
+.fav_but {
+    background: none;
+    padding: 0;
+    border: none;
+}
+.fav_but>img {
+    width: 60px;
+    height: 60px;
+}
+
+@media (max-width: 700px) {
+    .book {
+        padding: 20px;
+    }
+    .fav_but, .fav_but>img {
+        width: 45px;
+        height: 45px;
+    }
+}
+.listOfBooks {
+    max-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.loading {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+h2 {
+    font-size: 28px;
+}
+:root {
+    --black: #202020;
+    --grey: #cecece;
+    --lightGrey: #ececec;
+}
+
+body{
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+#root {
+    width: 70%;
+}
+
+.main {
+    margin: 50px;
+}
+
+div, button {
+    font-size: 24px;
+    font-family: monospace;
+}
+
+button {
+    cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+    #root {
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .main {
+        margin: 30px;
+    }
+    div, button {
+        font-size: 14px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    h2 {
+        font-size: 18px;
+    }
+}
