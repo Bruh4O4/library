@@ -1437,8 +1437,8 @@
             </div>
             <button class="fav_but">
                 ${this.isFavourite 
-                    ? '<img src="../../dist/static/fav.svg" />' 
-                    : '<img src="../../dist/static/notFav.svg" />'
+                    ? '<img src="../../docs/static/fav.svg" />' 
+                    : '<img src="../../docs/static/notFav.svg" />'
                 }
             </button>
         `;

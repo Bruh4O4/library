@@ -4,7 +4,7 @@ import { nodeResolve } from '@rollup/plugin-node-resolve';
 export default {
     input: "src/index.js",
     output: {
-        dir: "dist",
+        dir: "docs",
         format: "iife"
     },
     plugins: [css({ output: 'index.css', inject: false }), nodeResolve()]
